@@ -7,4 +7,6 @@
 - **Models:** logistic regression baseline and random forest classifier.
 - **Metrics:** precision, recall, F1, ROC-AUC, PR-AUC, confusion matrix.
 - **Limitations:** synthetic labels and relationships; not a production credit or supplier-blocking model.
-- **Actual metrics:** recorded in `reports/model_metrics.json` after training.
+- **Saved small-profile evaluation** (`reports/model_metrics.json`):
+  - Logistic regression: precision 0.632, recall 0.632, F1 0.632, ROC-AUC 0.635, PR-AUC 0.704. Confusion matrix `[[29, 25], [25, 43]]`. Train 365, test 122.
+  - Random forest: precision 0.584, recall 0.662, F1 0.621, ROC-AUC 0.585, PR-AUC 0.669.

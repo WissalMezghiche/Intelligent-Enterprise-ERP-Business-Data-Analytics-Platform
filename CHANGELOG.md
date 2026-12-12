@@ -8,3 +8,6 @@ All notable changes to EnterpriseIQ are documented in this file.
 
 - Initial implementation of the EnterpriseIQ analytical platform for the synthetic RheinWorks Industrial Group scenario.
 - Deterministic ERP data generation, medallion pipeline, KPI services, process mining, machine learning, FastAPI, and Streamlit modules.
+- Public README with architecture, schemas, workflows, design tokens, and measured small-profile results.
+- Community Cloud boot path: small profile and a writable runtime directory.
+- Runtime requirements separated from dbt so the dashboard image stays lean.

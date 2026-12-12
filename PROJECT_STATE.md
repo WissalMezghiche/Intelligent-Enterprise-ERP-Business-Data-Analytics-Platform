@@ -1,8 +1,8 @@
 # EnterpriseIQ — Project State
 
 **Last updated:** 2026-12-12  
-**Current phase:** Complete for local verification  
-**Overall status:** Core platform implemented and verified locally. Public deployment is not claimed.
+**Current phase:** Public repository and Community Cloud preparation  
+**Overall status:** Core platform verified locally. The GitHub repository is the project remote. A public Streamlit URL is claimed only after the live page is checked.
 
 ## Verified
 
@@ -17,9 +17,15 @@
 - No secrets committed.
 - SAP integration is a labeled mock. No live SAP call was made.
 
+## Prepared for publication
+
+- README documents the stack, schemas, workflows, design tokens, and measured small-profile results.
+- Community Cloud boots the small profile and writes generated files under `/tmp/enterpriseiq`.
+- Runtime dependencies are separated from dbt.
+
 ## Not claimed
 
-- Streamlit Community Cloud deployment.
+- A verified Streamlit Community Cloud URL, until the live page is opened.
 - Genuine SAP S/4HANA, Datasphere, Analytics Cloud, or Business Data Cloud integration.
 - Standard or large profile benchmark. Those profiles are configured and were not the verified run.
 

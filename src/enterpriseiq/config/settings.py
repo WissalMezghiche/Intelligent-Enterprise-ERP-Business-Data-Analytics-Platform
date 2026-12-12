@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -151,11 +152,38 @@ def load_yaml_settings() -> dict[str, Any]:
     return merged
 
 
+def is_hosted_runtime() -> bool:
+    """True on Streamlit Community Cloud, where the repository mount is read-only."""
+    runtime_env = os.getenv("STREAMLIT_RUNTIME_ENV", "").lower()
+    runtime_environment = os.getenv("STREAMLIT_RUNTIME_ENVIRONMENT", "").lower()
+    cwd = os.getcwd().replace("\\", "/")
+    return any(
+        (
+            bool(os.getenv("STREAMLIT_SHARING_MODE")),
+            runtime_env == "cloud",
+            runtime_environment == "cloud",
+            cwd.startswith("/mount/src/"),
+            os.getenv("USER") == "appuser",
+        )
+    )
+
+
+def _apply_hosted_runtime(settings: Settings) -> None:
+    if not is_hosted_runtime():
+        return
+    runtime_root = Path(os.getenv("ENTERPRISEIQ_RUNTIME_ROOT", "/tmp/enterpriseiq"))
+    runtime_root.mkdir(parents=True, exist_ok=True)
+    settings.root_dir = runtime_root
+    if not os.getenv("ENTERPRISEIQ_PROFILE"):
+        settings.profile = "small"
+
+
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
     load_dotenv(ROOT_DIR / ".env", override=False)
     yaml_values = load_yaml_settings()
     settings = Settings(**{k: v for k, v in yaml_values.items() if v is not None})
+    _apply_hosted_runtime(settings)
     settings.ensure_directories()
     return settings
 

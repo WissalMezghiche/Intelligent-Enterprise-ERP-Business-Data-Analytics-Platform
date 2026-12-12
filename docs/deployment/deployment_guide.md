@@ -32,16 +32,15 @@ streamlit run app.py
 
 ## Streamlit Community Cloud
 
-1. Push this repository to GitHub using the project owner's account.
-2. Sign in to Streamlit Community Cloud with that account.
-3. Create an app from the repository.
-4. Set the main file to `app.py`.
-5. Optionally set `ENTERPRISEIQ_PROFILE=small` for faster first boot.
-6. Deploy.
+1. Push `main` to GitHub. The repository must be visible to the Streamlit account.
+2. Sign in at https://share.streamlit.io with that GitHub account.
+3. Create an app. Repository: `WissalMezghiche/Intelligent-Enterprise-ERP-Business-Data-Analytics-Platform`. Branch: `main`. Main file: `app.py`.
+4. Open Advanced settings and select Python 3.10. Community Cloud ignores `runtime.txt`.
+5. Deploy and wait for the first boot. The app generates the small profile when the warehouse is missing.
+6. On Community Cloud the git checkout is read-only. The app writes DuckDB, extracts, and model files under `/tmp/enterpriseiq`.
+7. Open the public URL and confirm the executive page renders before adding that URL to the README.
 
-The application generates deterministic demonstration data on first initialization if the warehouse is missing.
-
-Public deployment cannot be completed by the engineering agent without the owner's GitHub and Streamlit account authorization. No live URL is claimed until it is verified.
+`requirements.txt` is the Cloud dependency file. dbt stays in `requirements-dbt.txt` and is used by CI, not by the dashboard boot.
 
 ## Docker (optional)
 

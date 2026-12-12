@@ -16,11 +16,11 @@ Legend: `[x]` done · `[!]` blocked on the project owner
 - [x] Phase 9 — Governance and security documentation
 - [x] Phase 10 — Tests, coverage, local benchmarks
 - [x] Phase 11 — Documentation and screenshots
-- [!] Phase 12 — GitHub remote and Streamlit Community Cloud require the owner's accounts
+- [x] Phase 12 — GitHub remote is connected. Community Cloud boot path is prepared. The public URL is added only after the live app is verified.
 - [x] Phase 13 — Career deliverables based on verified features
 
 ## Remaining owner actions
 
-- [!] Push the repository to GitHub
+- [x] Push the repository to GitHub
 - [!] Deploy to Streamlit Community Cloud and verify the public URL
 - [!] Optional: add a free SAP Business Accelerator Hub API key and run a read-only sandbox test
