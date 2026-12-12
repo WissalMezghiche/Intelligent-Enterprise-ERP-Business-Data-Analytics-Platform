@@ -11,3 +11,4 @@ All notable changes to EnterpriseIQ are documented in this file.
 - Public README with architecture, schemas, workflows, design tokens, and measured small-profile results.
 - Community Cloud boot path: small profile and a writable runtime directory.
 - Runtime requirements separated from dbt so the dashboard image stays lean.
+- Public Streamlit Community Cloud deployment, with a startup lock so the first boot does not read a half-written Parquet file.

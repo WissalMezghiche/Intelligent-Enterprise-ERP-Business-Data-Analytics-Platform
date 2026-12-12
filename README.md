@@ -9,7 +9,13 @@
 
 EnterpriseIQ is a working analytical platform for the fictional manufacturer **RheinWorks Industrial Group**. It generates a deterministic ERP dataset, lands it in a Bronze / Silver / Gold warehouse, publishes six governed data products, and serves the same metrics through Streamlit dashboards and a read-only FastAPI service.
 
-**Résumé.** Plateforme d’analytics ERP pour un industriel fictif (Mannheim, Walldorf, Stuttgart, Karlsruhe, Rotterdam, Lyon). Données synthétiques, entrepôt DuckDB, qualité avec quarantaine, rapprochement de factures, process mining, trois modèles évalués, assistant à règles, interface et API. Le dépôt GitHub est le projet. L’application publique est Streamlit Community Cloud ; l’API FastAPI tourne en local ou avec Docker sur le même service métier.
+**Résumé.** Plateforme d’analytics ERP pour un industriel fictif (Mannheim, Walldorf, Stuttgart, Karlsruhe, Rotterdam, Lyon). Données synthétiques, entrepôt DuckDB, qualité avec quarantaine, rapprochement de factures, process mining, trois modèles évalués, assistant à règles, interface et API.
+
+## Live application
+
+**[https://intelligent-enterprise-erp-business-data-analytics-platform-kh.streamlit.app/](https://intelligent-enterprise-erp-business-data-analytics-platform-kh.streamlit.app/)**
+
+Verified on 2026-12-12 after the Community Cloud boot. The cloud log used Python 3.12.16, built the small profile in 8.56 seconds, and rendered the executive page with revenue EUR 497,585, procurement spend EUR 780,344, gross margin 33.4%, inventory EUR 372,917, and supplier on-time delivery 45.6%. Community Cloud does not offer Python 3.10; 3.12 was selected in Advanced settings. The local verified interpreter remains Python 3.10.
 
 SAP product names below are architectural inspiration. This repository is not affiliated with, endorsed by, or certified by SAP. The OData client in this repository is a labeled simulation.
 
@@ -618,11 +624,11 @@ Generated warehouses, raw extracts, and model binaries are gitignored. CI and Co
 
 1. The GitHub repository must be visible to the Streamlit account that deploys it.
 2. Open [share.streamlit.io](https://share.streamlit.io), choose this repository, branch `main`, and main file `app.py`.
-3. In Advanced settings, select **Python 3.10**. Community Cloud does not read `runtime.txt`.
+3. In Advanced settings, select **Python 3.12**. The version list at deploy time started at 3.11. Community Cloud ignores `runtime.txt`.
 4. Deploy. The first boot generates the small profile into `/tmp/enterpriseiq` because the repository mount is read-only.
-5. Open the public URL and confirm the executive KPIs render before treating the link as verified.
+5. Open the public URL and confirm the executive KPIs render.
 
-The public application URL is recorded here after that boot is confirmed.
+Verified deployment: [EnterpriseIQ on Community Cloud](https://intelligent-enterprise-erp-business-data-analytics-platform-kh.streamlit.app/).
 
 ### Docker
 

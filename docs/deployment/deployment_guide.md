@@ -35,10 +35,14 @@ streamlit run app.py
 1. Push `main` to GitHub. The repository must be visible to the Streamlit account.
 2. Sign in at https://share.streamlit.io with that GitHub account.
 3. Create an app. Repository: `WissalMezghiche/Intelligent-Enterprise-ERP-Business-Data-Analytics-Platform`. Branch: `main`. Main file: `app.py`.
-4. Open Advanced settings and select Python 3.10. Community Cloud ignores `runtime.txt`.
+4. Open Advanced settings and select Python 3.12. Community Cloud ignores `runtime.txt`. Python 3.10 was not offered when this app was deployed.
 5. Deploy and wait for the first boot. The app generates the small profile when the warehouse is missing.
 6. On Community Cloud the git checkout is read-only. The app writes DuckDB, extracts, and model files under `/tmp/enterpriseiq`.
-7. Open the public URL and confirm the executive page renders before adding that URL to the README.
+7. Open the public URL and confirm the executive page renders.
+
+Verified URL: https://intelligent-enterprise-erp-business-data-analytics-platform-kh.streamlit.app/
+
+The first verified cloud boot used Python 3.12.16. Python 3.10 was not in the Community Cloud version list. The small profile completed in 8.56 seconds and the executive KPIs matched the local small-profile figures.
 
 `requirements.txt` is the Cloud dependency file. dbt stays in `requirements-dbt.txt` and is used by CI, not by the dashboard boot.
 

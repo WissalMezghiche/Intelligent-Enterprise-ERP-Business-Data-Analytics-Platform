@@ -22,5 +22,5 @@ Legend: `[x]` done · `[!]` blocked on the project owner
 ## Remaining owner actions
 
 - [x] Push the repository to GitHub
-- [!] Deploy to Streamlit Community Cloud and verify the public URL
+- [x] Deploy to Streamlit Community Cloud and verify the public URL
 - [!] Optional: add a free SAP Business Accelerator Hub API key and run a read-only sandbox test

@@ -52,6 +52,12 @@ SOURCE_TABLES = [
 ]
 
 
+def _usable_file(path: Path) -> Path | None:
+    if path.exists() and path.stat().st_size > 0:
+        return path
+    return None
+
+
 def _checksum(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -70,8 +76,8 @@ def ingest_raw_to_bronze(profile_name: str, batch_id: str | None = None) -> dict
         for table in SOURCE_TABLES:
             parquet_src = raw_dir / f"{table}.parquet"
             csv_src = raw_dir / f"{table}.csv"
-            source_path = parquet_src if parquet_src.exists() else csv_src
-            if not source_path.exists():
+            source_path = _usable_file(parquet_src) or _usable_file(csv_src)
+            if source_path is None:
                 logger.warning("Missing raw source for %s", table)
                 continue
             checksum = _checksum(source_path)
@@ -84,11 +90,15 @@ def ingest_raw_to_bronze(profile_name: str, batch_id: str | None = None) -> dict
                 """,
                 [table, checksum],
             ).fetchone()
-            if existing and bronze_path.exists():
+            if existing and _usable_file(bronze_path) is not None:
                 logger.info("Skipping unchanged source %s", table)
-                df = pd.read_parquet(bronze_path)
-                results.append({"table": table, "rows": len(df), "status": "SKIPPED", "checksum": checksum})
-                continue
+                try:
+                    df = pd.read_parquet(bronze_path)
+                except Exception:
+                    logger.warning("Unreadable bronze file for %s. Reloading the raw source.", table)
+                else:
+                    results.append({"table": table, "rows": len(df), "status": "SKIPPED", "checksum": checksum})
+                    continue
 
             df = pd.read_parquet(source_path) if source_path.suffix == ".parquet" else pd.read_csv(source_path)
             df["_source_name"] = table

@@ -1,8 +1,8 @@
 # EnterpriseIQ — Project State
 
 **Last updated:** 2026-12-12  
-**Current phase:** Public repository and Community Cloud preparation  
-**Overall status:** Core platform verified locally. The GitHub repository is the project remote. A public Streamlit URL is claimed only after the live page is checked.
+**Current phase:** Public repository and verified Community Cloud app  
+**Overall status:** Core platform verified locally and on Streamlit Community Cloud.
 
 ## Verified
 
@@ -23,18 +23,21 @@
 - Community Cloud boots the small profile and writes generated files under `/tmp/enterpriseiq`.
 - Runtime dependencies are separated from dbt.
 
-## Not claimed
+## Public
 
-- A verified Streamlit Community Cloud URL, until the live page is opened.
+- Repository: https://github.com/WissalMezghiche/Intelligent-Enterprise-ERP-Business-Data-Analytics-Platform
+- Application: https://intelligent-enterprise-erp-business-data-analytics-platform-kh.streamlit.app/
+- Cloud boot on 2026-12-12 used Python 3.12.16, finished the small pipeline in 8.56 seconds, and showed the same executive KPIs as the local small profile.
+
+## Not claimed
 - Genuine SAP S/4HANA, Datasphere, Analytics Cloud, or Business Data Cloud integration.
 - Standard or large profile benchmark. Those profiles are configured and were not the verified run.
 
-## Owner actions for public deployment
+## Completed publication steps
 
-1. Create or use a GitHub account and push this repository.
-2. Sign in to Streamlit Community Cloud.
-3. Deploy `app.py` with `ENTERPRISEIQ_PROFILE=small`.
-4. Verify the public URL before adding it to the README.
+1. The repository is public on GitHub.
+2. Streamlit Community Cloud serves `app.py` from `main`.
+3. The live executive page was opened and the KPIs matched the small profile.
 
 ## Optional SAP sandbox
 
