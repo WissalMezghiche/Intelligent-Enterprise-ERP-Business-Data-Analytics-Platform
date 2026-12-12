@@ -1,0 +1,29 @@
+{
+  "apiVersion": "enterpriseiq/v1",
+  "kind": "DataContract",
+  "metadata": {
+    "id": "DP-FIN-PERF",
+    "name": "Financial Performance Data Product",
+    "version": "1.0.0"
+  },
+  "owner": {
+    "business": "Head of Controlling",
+    "technical": "Finance Analytics"
+  },
+  "classification": "Confidential",
+  "schema": {
+    "grain": "GL entry / month",
+    "table": "gold.fact_finance"
+  },
+  "quality": {
+    "score": 0.9999,
+    "refresh_timestamp": "2026-12-12 12:36:15.953896"
+  },
+  "lineage": "silver.general_ledger_entries + budgets + sales -> gold.fact_finance",
+  "limitations": "Educational analytical ledger; not a legally compliant accounting close.",
+  "kpis": [
+    "total_revenue",
+    "gross_profit",
+    "gross_margin"
+  ]
+}

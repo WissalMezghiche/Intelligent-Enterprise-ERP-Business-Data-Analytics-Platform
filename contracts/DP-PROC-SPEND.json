@@ -1,0 +1,28 @@
+{
+  "apiVersion": "enterpriseiq/v1",
+  "kind": "DataContract",
+  "metadata": {
+    "id": "DP-PROC-SPEND",
+    "name": "Procurement Spend Data Product",
+    "version": "1.0.0"
+  },
+  "owner": {
+    "business": "Head of Procurement",
+    "technical": "Enterprise Data Engineering"
+  },
+  "classification": "Internal",
+  "schema": {
+    "grain": "purchase order item",
+    "table": "gold.fact_procurement"
+  },
+  "quality": {
+    "score": 0.9999,
+    "refresh_timestamp": "2026-12-12 12:36:15.953896"
+  },
+  "lineage": "silver.purchase_orders -> gold.fact_procurement -> DP-PROC-SPEND",
+  "limitations": "Spend is based on purchase order item values, not cash disbursements.",
+  "kpis": [
+    "procurement_spend",
+    "open_purchase_orders"
+  ]
+}

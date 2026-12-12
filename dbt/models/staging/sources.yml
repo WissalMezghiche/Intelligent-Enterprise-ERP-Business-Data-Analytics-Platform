@@ -1,0 +1,12 @@
+version: 2
+sources:
+  - name: silver
+    schema: silver
+    tables:
+      - name: purchase_orders
+      - name: purchase_order_items
+      - name: sales_orders
+      - name: sales_order_items
+      - name: general_ledger_entries
+      - name: suppliers
+      - name: materials

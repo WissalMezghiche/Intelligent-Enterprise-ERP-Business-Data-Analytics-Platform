@@ -1,0 +1,8 @@
+enterpriseiq:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/warehouse/enterpriseiq.duckdb
+      schema: dbt
+      threads: 2

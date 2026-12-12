@@ -1,0 +1,52 @@
+project:
+  name: EnterpriseIQ
+  company: RheinWorks Industrial Group
+  version: "1.0.0"
+  seed: 42
+  primary_currency: EUR
+  fiscal_year_start_month: 1
+
+paths:
+  data_dir: data
+  raw_dir: data/raw
+  bronze_dir: data/bronze
+  silver_dir: data/silver
+  gold_dir: data/gold
+  quarantine_dir: data/quarantine
+  evaluation_dir: data/evaluation
+  warehouse_dir: data/warehouse
+  duckdb_path: data/warehouse/enterpriseiq.duckdb
+  models_dir: models
+  contracts_dir: contracts
+  reports_dir: reports
+  logs_dir: logs
+
+matching:
+  price_tolerance: 0.02
+  quantity_tolerance: 0.0
+  amount_tolerance: 1.0
+
+quality:
+  completeness_weight: 0.20
+  uniqueness_weight: 0.20
+  validity_weight: 0.20
+  consistency_weight: 0.15
+  referential_weight: 0.15
+  timeliness_weight: 0.10
+
+assistant:
+  row_limit: 200
+  max_question_length: 400
+
+api:
+  default_page_size: 50
+  max_page_size: 200
+
+process_mining:
+  p2p_sla_days: 45
+  o2c_sla_days: 30
+  approval_sla_days: 5
+
+ml:
+  random_state: 42
+  test_size_temporal: 0.25

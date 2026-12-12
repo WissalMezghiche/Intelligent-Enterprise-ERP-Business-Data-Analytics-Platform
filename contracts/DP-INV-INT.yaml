@@ -1,0 +1,21 @@
+apiVersion: enterpriseiq/v1
+kind: DataContract
+metadata:
+  id: DP-INV-INT
+  name: Inventory Intelligence Data Product
+  version: 1.0.0
+owner:
+  business: Head of Supply Planning
+  technical: Enterprise Data Engineering
+classification: Internal
+schema:
+  grain: material-warehouse current balance
+  table: gold.inventory_current
+quality:
+  score: 0.9999
+  refresh_timestamp: '2026-12-12 12:36:15.953896'
+lineage: silver.inventory_movements -> gold.inventory_current
+limitations: Current balances are movement-derived and are not the sum of historical
+  snapshots.
+kpis:
+- inventory_value

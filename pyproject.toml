@@ -1,0 +1,94 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enterpriseiq"
+version = "1.0.0"
+description = "EnterpriseIQ — Intelligent Enterprise ERP & Business Data Analytics Platform"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "EnterpriseIQ Project Owner" }]
+keywords = [
+  "erp",
+  "analytics",
+  "data-engineering",
+  "duckdb",
+  "process-mining",
+  "machine-learning",
+]
+dependencies = [
+  "duckdb==1.1.3",
+  "pandas==2.2.3",
+  "pyarrow==18.1.0",
+  "numpy==1.26.4",
+  "dbt-core==1.8.9",
+  "dbt-duckdb==1.8.4",
+  "streamlit==1.40.2",
+  "fastapi==0.115.6",
+  "uvicorn[standard]==0.34.0",
+  "pydantic==2.10.4",
+  "pydantic-settings==2.7.0",
+  "pandera==0.20.4",
+  "scikit-learn==1.5.2",
+  "joblib==1.4.2",
+  "pm4py==2.7.11.10",
+  "networkx==3.2.1",
+  "plotly==5.24.1",
+  "PyYAML==6.0.2",
+  "python-dotenv==1.0.1",
+  "httpx==0.28.1",
+  "python-dateutil==2.9.0.post0",
+  "openpyxl==3.1.5",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==8.3.4",
+  "pytest-cov==6.0.0",
+  "ruff==0.8.4",
+]
+postgres = ["psycopg[binary]==3.2.3"]
+
+[project.scripts]
+enterpriseiq-pipeline = "enterpriseiq.orchestration.pipeline:main"
+enterpriseiq-api = "enterpriseiq.api.main:run"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+enterpriseiq = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q --strict-markers"
+markers = [
+  "integration: integration tests",
+  "api: API tests",
+  "ui: UI smoke tests",
+]
+
+[tool.coverage.run]
+source = ["enterpriseiq"]
+branch = true
+omit = ["*/tests/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests", "pages"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"pages/*.py" = ["E402"]
+"app.py" = ["E402"]

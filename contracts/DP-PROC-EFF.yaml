@@ -1,0 +1,20 @@
+apiVersion: enterpriseiq/v1
+kind: DataContract
+metadata:
+  id: DP-PROC-EFF
+  name: Business Process Efficiency Data Product
+  version: 1.0.0
+owner:
+  business: Process Excellence Lead
+  technical: Process Mining Engineering
+classification: Internal
+schema:
+  grain: process case
+  table: gold.fact_process_performance
+quality:
+  score: 0.9999
+  refresh_timestamp: '2026-12-12 12:36:15.953896'
+lineage: silver.process_events -> gold.fact_process_performance
+limitations: Event timestamps missing from source are quarantined before mining.
+kpis:
+- supplier_otd

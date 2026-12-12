@@ -1,0 +1,157 @@
+{
+  "run_id": "7e7d55ba-420e-4f9c-b9a0-3a57ed20f29e",
+  "profile": "small",
+  "generation_seconds": 1.554,
+  "pipeline_seconds": 11.631,
+  "training_seconds": 1.344,
+  "row_counts": {
+    "companies": 1,
+    "business_locations": 6,
+    "departments": 8,
+    "cost_centers": 12,
+    "warehouses": 6,
+    "material_categories": 8,
+    "employees": 40,
+    "suppliers": 40,
+    "supplier_contracts": 30,
+    "customers": 60,
+    "materials": 80,
+    "currency_rates": 4575,
+    "calendar": 915,
+    "purchase_requisitions": 250,
+    "purchase_orders": 250,
+    "purchase_order_items": 494,
+    "goods_receipts": 488,
+    "supplier_invoices": 254,
+    "supplier_invoice_items": 494,
+    "supplier_payments": 234,
+    "quality_incidents": 11,
+    "sales_orders": 350,
+    "sales_order_items": 680,
+    "shipments": 662,
+    "customer_invoices": 341,
+    "customer_payments": 329,
+    "inventory_movements": 1550,
+    "inventory_snapshots": 10281,
+    "budgets": 360,
+    "general_ledger_entries": 3732,
+    "process_events": 4291,
+    "anomaly_labels": 61
+  },
+  "process_mining": {
+    "p2p_cases": 250,
+    "o2c_cases": 350,
+    "p2p_variants": 7,
+    "o2c_variants": 5,
+    "recommendations": [
+      "P2P SLA violation rate is 81.2% based on computed case throughput versus the configured SLA.",
+      "Average P2P throughput is 63.3 days across 250 completed or partial cases.",
+      "Deviation 'Repeated approval' occurred in 5 cases and should be reviewed by process owners.",
+      "Deviation 'Unexpected process loop' occurred in 5 cases and should be reviewed by process owners.",
+      "Deviation 'Invoice before goods receipt' occurred in 3 cases and should be reviewed by process owners.",
+      "The highest bottleneck score is Invoice Approved -> Supplier Payment Posted with average waiting 888.1 hours.",
+      "Recommendations are decision-support observations derived from computed event-log metrics."
+    ],
+    "discovery": {
+      "p2p": {
+        "engine": "pm4py",
+        "dfg_edges": 16,
+        "start_activities": {
+          "Purchase Requisition Created": 250
+        },
+        "end_activities": {
+          "Supplier Payment Posted": 234,
+          "Invoice Approved": 16
+        }
+      },
+      "o2c": {
+        "engine": "pm4py",
+        "dfg_edges": 7,
+        "start_activities": {
+          "Sales Order Created": 350
+        },
+        "end_activities": {
+          "Customer Payment Received": 329,
+          "Sales Order Created": 9,
+          "Customer Invoice Posted": 11,
+          "Goods Shipped": 1
+        }
+      }
+    },
+    "p2p_avg_throughput_days": 63.272,
+    "o2c_avg_throughput_days": 38.457142857142856
+  },
+  "model_metrics": {
+    "supplier_delivery_risk": {
+      "logistic_regression": {
+        "model": "logistic_regression",
+        "precision": 0.6323529411764706,
+        "recall": 0.6323529411764706,
+        "f1": 0.6323529411764706,
+        "roc_auc": 0.6350762527233116,
+        "pr_auc": 0.7042494997034561,
+        "confusion_matrix": [
+          [
+            29,
+            25
+          ],
+          [
+            25,
+            43
+          ]
+        ],
+        "n_train": 365,
+        "n_test": 122,
+        "positive_rate_test": 0.5573770491803278
+      },
+      "random_forest": {
+        "model": "random_forest",
+        "precision": 0.5844155844155844,
+        "recall": 0.6617647058823529,
+        "f1": 0.6206896551724138,
+        "roc_auc": 0.5846949891067538,
+        "pr_auc": 0.6691614591323205,
+        "confusion_matrix": [
+          [
+            22,
+            32
+          ],
+          [
+            23,
+            45
+          ]
+        ],
+        "n_train": 365,
+        "n_test": 122,
+        "positive_rate_test": 0.5573770491803278
+      },
+      "split": "temporal_75_25",
+      "target": "late_flag",
+      "leakage_controls": "Features use historical supplier rates and order attributes available before delivery."
+    },
+    "invoice_anomaly": {
+      "labeled_rows": 253,
+      "positive_labels": 14,
+      "precision": 0.21212121212121213,
+      "recall": 1.0,
+      "f1": 0.35,
+      "note": "Ground-truth labels are stored separately and are not used as training features."
+    },
+    "financial_forecast": {
+      "naive_seasonal": {
+        "mae": 13703.800000000003,
+        "rmse": 17707.58451865401,
+        "wape": 0.6619487317958727
+      },
+      "seasonal_regression": {
+        "mae": 10568.66,
+        "rmse": 13318.607753562308,
+        "wape": 0.5105088430786909
+      },
+      "validation": "chronological_holdout",
+      "n_train_months": 23,
+      "n_test_months": 8,
+      "target": "monthly_procurement_spend_eur"
+    }
+  }
+}

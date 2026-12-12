@@ -1,0 +1,44 @@
+small:
+  description: Fast development, automated testing, and Streamlit Cloud first boot
+  n_locations: 6
+  n_warehouses: 6
+  n_departments: 8
+  n_cost_centers: 12
+  n_suppliers: 40
+  n_customers: 60
+  n_materials: 80
+  n_employees: 40
+  n_purchase_orders: 250
+  n_sales_orders: 350
+  n_inventory_movements_extra: 400
+  history_months: 18
+
+standard:
+  description: Local portfolio demonstration
+  n_locations: 6
+  n_warehouses: 10
+  n_departments: 15
+  n_cost_centers: 30
+  n_suppliers: 250
+  n_customers: 500
+  n_materials: 1000
+  n_employees: 180
+  n_purchase_orders: 8000
+  n_sales_orders: 12000
+  n_inventory_movements_extra: 15000
+  history_months: 24
+
+large:
+  description: Optional scalability experiment
+  n_locations: 6
+  n_warehouses: 12
+  n_departments: 15
+  n_cost_centers: 30
+  n_suppliers: 400
+  n_customers: 800
+  n_materials: 1500
+  n_employees: 250
+  n_purchase_orders: 16000
+  n_sales_orders: 24000
+  n_inventory_movements_extra: 30000
+  history_months: 30

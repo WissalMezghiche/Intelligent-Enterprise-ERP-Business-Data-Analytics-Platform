@@ -1,0 +1,21 @@
+apiVersion: enterpriseiq/v1
+kind: DataContract
+metadata:
+  id: DP-SALES-PERF
+  name: Sales Performance Data Product
+  version: 1.0.0
+owner:
+  business: Head of Sales
+  technical: Commercial Analytics
+classification: Internal
+schema:
+  grain: sales order item
+  table: gold.fact_sales
+quality:
+  score: 0.9999
+  refresh_timestamp: '2026-12-12 12:36:15.953896'
+lineage: silver.sales_orders -> gold.fact_sales
+limitations: Cancelled orders are excluded from revenue.
+kpis:
+- total_revenue
+- gross_margin

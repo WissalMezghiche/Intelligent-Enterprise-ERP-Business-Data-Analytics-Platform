@@ -1,0 +1,17 @@
+version: 2
+models:
+  - name: mart_procurement_spend
+    description: Procurement spend by supplier and location
+    columns:
+      - name: supplier_id
+        tests: [not_null]
+      - name: location_id
+        tests: [not_null]
+  - name: mart_sales_performance
+    columns:
+      - name: customer_id
+        tests: [not_null]
+  - name: mart_finance_monthly
+    columns:
+      - name: account_code
+        tests: [not_null]

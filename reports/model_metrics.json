@@ -1,0 +1,73 @@
+{
+  "supplier_delivery_risk": {
+    "logistic_regression": {
+      "model": "logistic_regression",
+      "precision": 0.6323529411764706,
+      "recall": 0.6323529411764706,
+      "f1": 0.6323529411764706,
+      "roc_auc": 0.6350762527233116,
+      "pr_auc": 0.7042494997034561,
+      "confusion_matrix": [
+        [
+          29,
+          25
+        ],
+        [
+          25,
+          43
+        ]
+      ],
+      "n_train": 365,
+      "n_test": 122,
+      "positive_rate_test": 0.5573770491803278
+    },
+    "random_forest": {
+      "model": "random_forest",
+      "precision": 0.5844155844155844,
+      "recall": 0.6617647058823529,
+      "f1": 0.6206896551724138,
+      "roc_auc": 0.5846949891067538,
+      "pr_auc": 0.6691614591323205,
+      "confusion_matrix": [
+        [
+          22,
+          32
+        ],
+        [
+          23,
+          45
+        ]
+      ],
+      "n_train": 365,
+      "n_test": 122,
+      "positive_rate_test": 0.5573770491803278
+    },
+    "split": "temporal_75_25",
+    "target": "late_flag",
+    "leakage_controls": "Features use historical supplier rates and order attributes available before delivery."
+  },
+  "invoice_anomaly": {
+    "labeled_rows": 253,
+    "positive_labels": 14,
+    "precision": 0.21212121212121213,
+    "recall": 1.0,
+    "f1": 0.35,
+    "note": "Ground-truth labels are stored separately and are not used as training features."
+  },
+  "financial_forecast": {
+    "naive_seasonal": {
+      "mae": 13703.800000000003,
+      "rmse": 17707.58451865401,
+      "wape": 0.6619487317958727
+    },
+    "seasonal_regression": {
+      "mae": 10568.66,
+      "rmse": 13318.607753562308,
+      "wape": 0.5105088430786909
+    },
+    "validation": "chronological_holdout",
+    "n_train_months": 23,
+    "n_test_months": 8,
+    "target": "monthly_procurement_spend_eur"
+  }
+}

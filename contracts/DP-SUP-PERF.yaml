@@ -1,0 +1,20 @@
+apiVersion: enterpriseiq/v1
+kind: DataContract
+metadata:
+  id: DP-SUP-PERF
+  name: Supplier Performance Data Product
+  version: 1.0.0
+owner:
+  business: Supplier Manager
+  technical: Enterprise Data Engineering
+classification: Internal
+schema:
+  grain: supplier
+  table: gold.fact_supplier_performance
+quality:
+  score: 0.9999
+  refresh_timestamp: '2026-12-12 12:36:15.953896'
+lineage: silver.suppliers + goods receipts + quality incidents -> gold.fact_supplier_performance
+limitations: Risk scores are analytical indicators, not confirmed supplier misconduct.
+kpis:
+- supplier_otd

@@ -1,0 +1,14 @@
+rule_id,rule_description,dataset,dimension,executed_at,records_evaluated,failed_records,severity,status,remediation
+DQ-UNQ-001,Unique supplier identifiers,silver.suppliers,uniqueness,2026-12-12 12:36:09.327751,40,0,High,PASS,Deduplicate supplier master records.
+DQ-UNQ-002,Unique purchase order identifiers,silver.purchase_orders,uniqueness,2026-12-12 12:36:09.330784,249,0,High,PASS,Investigate duplicate purchase order keys.
+DQ-VAL-001,Valid currency codes on purchase orders,silver.purchase_orders,validity,2026-12-12 12:36:09.331841,249,0,High,PASS,Correct or quarantine invalid currency codes.
+DQ-VAL-002,Nonnegative ordered quantities,silver.purchase_order_items,validity,2026-12-12 12:36:09.332779,494,0,High,PASS,Correct negative quantities before analytics.
+DQ-VAL-003,Valid financial posting dates,silver.general_ledger_entries,validity,2026-12-12 12:36:09.333802,3732,0,High,PASS,Repair missing posting dates.
+DQ-RI-001,Existing material references on PO items,silver.purchase_order_items,referential_integrity,2026-12-12 12:36:09.334774,494,0,High,PASS,Restore missing material master records.
+DQ-RI-002,Existing supplier references on purchase orders,silver.purchase_orders,referential_integrity,2026-12-12 12:36:09.335851,249,0,High,PASS,Restore missing supplier master records.
+DQ-CON-001,Invoice header totals equal item totals,silver.supplier_invoices,consistency,2026-12-12 12:36:09.339751,253,0,High,PASS,Reconcile invoice headers with line items.
+DQ-COM-001,Process events have timestamps,bronze.process_events,completeness,2026-12-12 12:36:09.341794,4291,2,Medium,FAIL,Repair missing event timestamps before process mining.
+DQ-CON-002,Balanced financial journal entries,silver.general_ledger_entries,consistency,2026-12-12 12:36:09.347751,1196,0,High,PASS,Investigate unbalanced journal documents.
+DQ-TIM-001,Purchase orders fall within the business calendar,silver.purchase_orders,timeliness,2026-12-12 12:36:09.348844,249,0,Low,PASS,Review orders outside the analytical calendar.
+DQ-VAL-004,Valid sales order status values,silver.sales_orders,validity,2026-12-12 12:36:09.350786,350,0,Medium,PASS,Standardize sales order statuses.
+DQ-COM-002,Supplier names are populated,silver.suppliers,completeness,2026-12-12 12:36:09.350786,40,0,Medium,PASS,Complete supplier master names.
